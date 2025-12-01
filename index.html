@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互式3D粒子系统</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="loading">系统初始化中... 请允许摄像头权限</div>
+    <div id="canvas-container"></div>
+    
+    <!-- 摄像头预览 (隐藏或缩小显示) -->
+    <video id="input-video" class="input_video" style="display:none;"></video>
+    
+    <!-- UI 面板 -->
+    <div id="ui-panel">
+        <div class="control-group">
+            <label>模型选择</label>
+            <div class="btn-group">
+                <button class="model-btn active" data-model="heart">爱心</button>
+                <button class="model-btn" data-model="flower">花朵</button>
+                <button class="model-btn" data-model="saturn">土星</button>
+                <button class="model-btn" data-model="buddha">佛像</button>
+                <button class="model-btn" data-model="fireworks">烟花</button>
+            </div>
+        </div>
+        <div class="control-group">
+            <label>粒子颜色</label>
+            <input type="color" id="color-picker" value="#ff0055">
+        </div>
+        <div class="control-group">
+            <label>状态</label>
+            <div id="status-text">等待手势...</div>
+        </div>
+        <button id="fullscreen-btn">全屏模式</button>
+    </div>
+
+    <script src="js/hand-tracking.js"></script>
+    <script src="js/particle-system.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
